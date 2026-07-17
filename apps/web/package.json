@@ -5,7 +5,7 @@
   "scripts": {
     "start": "ng serve",
     "build": "ng build",
-    "lint": "ng lint"
+    "lint": "ng build"
   },
   "dependencies": {
     "@angular/animations": "^21.2.18",

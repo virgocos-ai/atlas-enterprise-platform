@@ -13,6 +13,7 @@
     "build:web": "npm --workspace @atlas/web run build",
     "test": "npm --workspace @atlas/api run test",
     "lint": "npm --workspace @atlas/api run lint && npm --workspace @atlas/web run lint",
+    "db:validate": "node scripts/validate-migrations.mjs",
     "db:init": "mysql -u$DB_USERNAME -p$DB_PASSWORD -h${DB_HOST:-localhost} $DB_DATABASE < database/migrations/001_initial_schema.sql && mysql -u$DB_USERNAME -p$DB_PASSWORD -h${DB_HOST:-localhost} $DB_DATABASE < database/migrations/002_sprint1_security_admin.sql",
     "seed": "npm --workspace @atlas/api run seed"
   },
