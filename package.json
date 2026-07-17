@@ -17,7 +17,7 @@
     "seed": "npm --workspace @atlas/api run seed"
   },
   "engines": {
-    "node": ">=24 <27",
+    "node": ">=22.12 <27",
     "npm": ">=10"
   }
 }
