@@ -1,56 +1,70 @@
 # ATLAS Enterprise Platform
 
-Plataforma ERP SaaS multiempresa y modular para manufactura, desarrollada por **Nuvora Consulting Group**.
+ERP SaaS empresarial, multiempresa y modular para manufactura, desarrollado por Nuvora Consulting Group con identidad de producto independiente.
 
-> ATLAS es un nombre técnico provisional del producto. La marca comercial puede sustituirse sin cambiar la arquitectura.
+## Alcance
 
-## Alcance de esta entrega
-
-Este repositorio es el **starter funcional del núcleo SaaS**. Incluye:
-
-- API NestJS 11 con versionado `/api/v1`.
-- Frontend Angular 22 con componentes standalone.
-- MySQL 8 y migración inicial.
-- Autenticación JWT.
-- Contexto multi-tenant por encabezado `X-Tenant-ID`.
-- Roles y permisos base.
-- Control de licencias por usuarios activos.
-- Auditoría de eventos.
-- Empresas, sucursales y usuarios.
-- Catálogos iniciales de manufactura.
-- OpenAPI inicial.
-- PM2, Nginx/Plesk y scripts de despliegue sin Docker.
+- API NestJS con versionado `/api/v1`.
+- Frontend Angular con componentes standalone.
+- MySQL 8 con migraciones SQL.
+- Autenticacion JWT con refresh tokens rotativos.
+- Logout, revocacion de sesiones y recuperacion segura de password.
+- MFA mediante TOTP.
+- Aislamiento estricto por `tenant_id` y header `X-Tenant-ID`.
+- Roles y permisos granulares.
+- Restriccion por numero de licencias activas.
+- CRUD de tenants, empresas, sucursales y usuarios.
+- Auditoria de accesos y cambios.
+- PM2, Nginx/Plesk y despliegue sin Docker.
 
 ## Requisitos
 
-- Node.js 24 LTS o superior compatible.
+- Node.js LTS compatible (`>=22.12 <27`).
 - npm 10 o superior.
 - MySQL 8.0.
 - Plesk con Node.js y acceso SSH.
 
-## Inicio rápido
+## Inicio rapido
 
 ```bash
 cp .env.example .env
 npm install
 npm run db:init
 npm run dev:api
-# En otra terminal
 npm run dev:web
 ```
 
 API: `http://localhost:3000/api/v1`
 Web: `http://localhost:4200`
+Admin web: `http://localhost:4200/admin`
 Health: `http://localhost:3000/api/v1/health`
 
-## Usuario inicial
+## Sprint 1 Endpoints
 
-La migración crea únicamente estructura. Ejecute `npm run seed` para crear un tenant y administrador de demostración. Cambie inmediatamente la contraseña.
+- `POST /api/v1/auth/login`
+- `POST /api/v1/auth/refresh`
+- `POST /api/v1/auth/logout`
+- `POST /api/v1/auth/password/forgot`
+- `POST /api/v1/auth/password/reset`
+- `POST /api/v1/auth/mfa/setup`
+- `POST /api/v1/auth/mfa/enable`
+- `POST /api/v1/auth/mfa/disable`
+- CRUD `/api/v1/tenants`
+- CRUD `/api/v1/companies`
+- CRUD `/api/v1/branches`
+- CRUD `/api/v1/users`
+- `GET /api/v1/licensing/usage`
+- `GET /api/v1/audit`
 
-## Arquitectura
+Los endpoints protegidos requieren `Authorization: Bearer <token>` y `X-Tenant-ID`. El backend rechaza solicitudes donde el tenant del header no coincide con el tenant del JWT.
 
-Monorepo npm workspaces con monolito modular. Los dominios de licenciamiento, notificaciones, IA y analítica pueden extraerse posteriormente como servicios independientes.
+## Pruebas
+
+```bash
+npm test
+npm --workspace @atlas/api run test:cov
+```
 
 ## Seguridad
 
-No use secretos de ejemplo en producción. Active TLS, MFA, rotación de claves, respaldos cifrados y monitoreo. Consulte `docs/SECURITY.md`.
+No use secretos de ejemplo en produccion. `JWT_SECRET` debe tener al menos 64 caracteres y no puede conservar el placeholder `CHANGE_ME` en produccion.
