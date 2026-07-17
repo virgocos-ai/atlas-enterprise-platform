@@ -1,1 +1,1 @@
-import { IsEmail, IsString, IsUUID, MinLength } from 'class-validator'; export class LoginDto { @IsUUID() tenantId!:string; @IsEmail() email!:string; @IsString() @MinLength(8) password!:string; }
+import { IsEmail, IsOptional, IsString, IsUUID, Length, MinLength } from 'class-validator'; export class LoginDto { @IsUUID() tenantId!:string; @IsEmail() email!:string; @IsString() @MinLength(8) password!:string; @IsOptional() @IsString() @Length(6,6) mfaCode?:string; }
