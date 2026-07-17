@@ -1,0 +1,2 @@
+import { Column, Entity, Index } from 'typeorm'; import { BaseEntity } from './base.entity';
+@Entity('companies') @Index(['tenantId','taxId'],{unique:true}) export class Company extends BaseEntity { @Column({name:'tenant_id',type:'char',length:36}) tenantId!:string; @Column({length:180}) name!:string; @Column({name:'tax_id',length:20}) taxId!:string; @Column({length:3,default:'MEX'}) country!:string; @Column({length:20,default:'ACTIVE'}) status!:string; }

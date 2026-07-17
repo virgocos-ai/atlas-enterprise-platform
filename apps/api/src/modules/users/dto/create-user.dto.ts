@@ -1,0 +1,1 @@
+import { IsArray, IsEmail, IsString, MinLength } from 'class-validator'; export class CreateUserDto { @IsEmail() email!:string; @IsString() @MinLength(2) fullName!:string; @IsString() @MinLength(12) password!:string; @IsArray() roles!:string[]; }

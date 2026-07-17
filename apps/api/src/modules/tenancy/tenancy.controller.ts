@@ -1,0 +1,2 @@
+import { Controller, Get, Headers, Version } from '@nestjs/common'; import { ApiBearerAuth, ApiTags } from '@nestjs/swagger'; import { TenancyService } from './tenancy.service';
+@ApiTags('tenancy') @ApiBearerAuth() @Controller('tenancy') export class TenancyController {constructor(private s:TenancyService){} @Version('1') @Get('companies') companies(@Headers('x-tenant-id') t:string){return this.s.listCompanies(t);} @Version('1') @Get('branches') branches(@Headers('x-tenant-id') t:string){return this.s.listBranches(t);} }

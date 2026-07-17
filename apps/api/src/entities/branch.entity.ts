@@ -1,0 +1,2 @@
+import { Column, Entity, Index } from 'typeorm'; import { BaseEntity } from './base.entity';
+@Entity('branches') @Index(['tenantId','code'],{unique:true}) export class Branch extends BaseEntity { @Column({name:'tenant_id',type:'char',length:36}) tenantId!:string; @Column({name:'company_id',type:'char',length:36}) companyId!:string; @Column({length:40}) code!:string; @Column({length:160}) name!:string; @Column({length:20,default:'ACTIVE'}) status!:string; }

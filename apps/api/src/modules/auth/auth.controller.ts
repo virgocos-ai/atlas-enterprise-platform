@@ -1,0 +1,2 @@
+import { Body, Controller, Post, Version } from '@nestjs/common'; import { ApiTags } from '@nestjs/swagger'; import { Public } from '../../common/public.decorator'; import { AuthService } from './auth.service'; import { LoginDto } from './dto/login.dto';
+@ApiTags('auth') @Controller('auth') export class AuthController {constructor(private s:AuthService){} @Public() @Version('1') @Post('login') login(@Body() dto:LoginDto){return this.s.login(dto);} }

@@ -1,0 +1,20 @@
+openapi: 3.1.0
+info: {title: ATLAS Core API, version: 0.1.0, description: Núcleo SaaS multiempresa}
+servers: [{url: /api/v1}]
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer, bearerFormat: JWT}
+    tenantId: {type: apiKey, in: header, name: X-Tenant-ID}
+paths:
+  /health:
+    get: {summary: Estado del servicio, responses: {'200': {description: OK}}}
+  /auth/login:
+    post:
+      summary: Iniciar sesión
+      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [tenantId,email,password], properties: {tenantId: {type: string, format: uuid}, email: {type: string, format: email}, password: {type: string}}}}}}
+      responses: {'201': {description: Token emitido}, '401': {description: Credenciales inválidas}}
+  /licensing/usage:
+    get: {summary: Consumo de licencias, security: [{bearerAuth: [], tenantId: []}], responses: {'200': {description: Uso actual}}}
+  /users:
+    get: {summary: Listar usuarios, security: [{bearerAuth: [], tenantId: []}], responses: {'200': {description: Lista}}}
+    post: {summary: Crear usuario con validación de cupo, security: [{bearerAuth: [], tenantId: []}], responses: {'201': {description: Creado}, '409': {description: LICENSE_LIMIT_REACHED}}}

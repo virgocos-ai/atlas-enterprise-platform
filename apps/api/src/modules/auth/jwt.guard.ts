@@ -1,0 +1,2 @@
+import { ExecutionContext, Injectable } from '@nestjs/common'; import { Reflector } from '@nestjs/core'; import { AuthGuard } from '@nestjs/passport'; import { IS_PUBLIC_KEY } from '../../common/public.decorator';
+@Injectable() export class JwtGuard extends AuthGuard('jwt'){constructor(private reflector:Reflector){super();} canActivate(ctx:ExecutionContext){if(this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY,[ctx.getHandler(),ctx.getClass()]))return true; return super.canActivate(ctx);}}

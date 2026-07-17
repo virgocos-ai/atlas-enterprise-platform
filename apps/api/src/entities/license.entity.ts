@@ -1,0 +1,2 @@
+import { Column, Entity, Index } from 'typeorm'; import { BaseEntity } from './base.entity';
+@Entity('licenses') @Index(['tenantId'],{unique:true}) export class License extends BaseEntity { @Column({name:'tenant_id',type:'char',length:36}) tenantId!:string; @Column({length:40}) plan!:string; @Column({name:'max_active_users',type:'int'}) maxActiveUsers!:number; @Column({type:'json'}) modules!:string[]; @Column({length:20,default:'ACTIVE'}) status!:string; @Column({name:'valid_until',type:'datetime'}) validUntil!:Date; }
