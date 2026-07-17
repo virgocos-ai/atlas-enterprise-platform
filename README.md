@@ -29,6 +29,7 @@ ERP SaaS empresarial, multiempresa y modular para manufactura, desarrollado por 
 ```bash
 cp .env.example .env
 npm install
+npm run db:validate
 npm run db:init
 npm run dev:api
 npm run dev:web
@@ -62,6 +63,7 @@ Los endpoints protegidos requieren `Authorization: Bearer <token>` y `X-Tenant-I
 
 ```bash
 npm test
+npm run lint
 npm --workspace @atlas/api run test:cov
 ```
 

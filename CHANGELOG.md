@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased - Core Stabilization Audit
+
+- Added API ESLint flat configuration and made root `npm run lint` executable.
+- Added static migration validator `npm run db:validate`.
+- Added global rate limiting with configurable throttle settings.
+- Added runtime environment validation before database connection.
+- Made Sprint 1 migration idempotent for repeated application on MySQL versions supporting `ADD COLUMN IF NOT EXISTS`.
+- Added audit write when active user license capacity is exceeded.
+- Added root security, architecture and contributing documentation plus deployment, database and licensing docs.
+
 ## 0.2.0 - Sprint 1 Core Administration
 
 - Added rotating refresh tokens with persisted sessions.
