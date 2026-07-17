@@ -1,7 +1,6 @@
 import { ForbiddenException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { Permissions } from './permissions';
-import { PERMISSIONS_KEY } from './permissions.decorator';
 import { PermissionsGuard } from './permissions.guard';
 
 const context = (user: any) => ({

@@ -35,7 +35,7 @@ export class TenantGuard implements CanActivate {
       throw new ForbiddenException('Tenant header does not match authenticated tenant');
     }
 
-    tenantStorage.enterWith({ tenantId });
+    tenantStorage.enterWith({ tenantId, userId: request.user?.id });
     return true;
   }
 }

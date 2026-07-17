@@ -20,11 +20,14 @@ describe('LicensingService', () => {
   });
 
   it('enforces active user capacity', async () => {
+    const audit = { write: jest.fn().mockResolvedValue(undefined) };
     const service = new LicensingService(
-      repo({ findOneBy: jest.fn().mockResolvedValue({ status: 'ACTIVE', validUntil: new Date(Date.now() + 10000), maxActiveUsers: 1 }) }),
+      repo({ findOneBy: jest.fn().mockResolvedValue({ id: 'l1', status: 'ACTIVE', validUntil: new Date(Date.now() + 10000), maxActiveUsers: 1 }) }),
       repo({ countBy: jest.fn().mockResolvedValue(1) }),
+      audit as any,
     );
 
     await expect(service.assertUserCapacity('t')).rejects.toThrow(ConflictException);
+    expect(audit.write).toHaveBeenCalledWith(expect.objectContaining({ action: 'LICENSE_LIMIT_REACHED' }));
   });
 });
