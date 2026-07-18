@@ -70,3 +70,5 @@ npm --workspace @atlas/api run test:cov
 ## Seguridad
 
 No use secretos de ejemplo en produccion. `JWT_SECRET` debe tener al menos 64 caracteres y no puede conservar el placeholder `CHANGE_ME` en produccion.
+
+Para ejecutar `npm run seed`, defina `SEED_ADMIN_PASSWORD` localmente. No se debe commitear ni imprimir la contrasena seed.
